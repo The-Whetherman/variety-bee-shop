@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Variety Bee Shop — Everything for your home. In one place.</title>
+<meta name="description" content="Variety Bee Shop in Las Vegas, NV. Electronics, speakers, power banks, cameras, kitchen gadgets, toys, solar products, beauty & gifts. Everything for your home. In one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0e0e10;
+  --bg-card:#18181b;
+  --bg-card-hover:#1f1f23;
+  --yellow:#f5c542;
+  --yellow-dark:#d4a017;
+  --yellow-light:#ffe066;
+  --gold:#e6b422;
+  --text:#e4e4e7;
+  --text-muted:#a1a1aa;
+  --text-heading:#ffffff;
+  --border:rgba(245,197,66,0.15);
+  --radius:12px;
+  --radius-lg:20px;
+  --shadow:0 4px 24px rgba(0,0,0,0.4);
+  --transition:0.3s cubic-bezier(0.4,0,0.2,1);
+  --max-width:1200px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+ul{list-style:none}
+
+/* ===== HONEYCOMB PATTERN (SVG BG) ===== */
+.honeycomb-bg{
+  position:relative;
+  overflow:hidden;
+}
+.honeycomb-bg::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23f5c542' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23f5c542' stroke-width='1'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ===== INLINE LANGUAGE SELECTOR (in nav) ===== */
+.lang-toggle-inline{
+  display:flex;
+  border-radius:8px;
+  overflow:hidden;
+  background:rgba(245,197,66,0.08);
+  border:1px solid var(--border);
+}
+.lang-btn-inline{
+  padding:6px 14px;
+  font-size:0.8rem;
+  font-weight:600;
+  cursor:pointer;
+  border:none;
+  background:transparent;
+  color:var(--text-muted);
+  transition:var(--transition);
+  font-family:inherit;
+}
+.lang-btn-inline.active{
+  background:var(--yellow);
+  color:#0e0e10;
+}
+.lang-btn-inline:hover:not(.active){
+  background:rgba(245,197,66,0.15);
+}
+
+/* ===== NAVIGATION ===== */
+.nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:999;
+  padding:16px 24px;
+  background:rgba(14,14,16,0.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  transition:var(--transition);
+}
+.nav-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:1.25rem;
+  color:var(--yellow);
+}
+.nav-logo svg{
+  width:36px;
+  height:36px;
+  fill:var(--yellow);
+}
+.nav-links{
+  display:flex;
+  gap:28px;
+  align-items:center;
+}
+.nav-links a{
+  font-size:0.9rem;
+  font-weight:500;
+  color:var(--text-muted);
+  transition:var(--transition);
+  position:relative;
+}
+.nav-links a:hover{
+  color:var(--yellow);
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  bottom:-4px;
+  left:0;
+  width:0;
+  height:2px;
+  background:var(--yellow);
+  transition:var(--transition);
+}
+.nav-links a:hover::after{
+  width:100%;
+}
+.nav-cta{
+  background:var(--yellow);
+  color:var(--bg)!important;
+  padding:10px 22px;
+  border-radius:30px;
+  font-weight:700!important;
+  transition:var(--transition);
+}
+.nav-cta:hover{
+  background:var(--yellow-light);
+  transform:translateY(-1px);
+  box-shadow:0 4px 16px rgba(245,197,66,0.3);
+}
+.nav-cta::after{display:none!important}
+
+/* Mobile menu */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  background:none;
+  border:none;
+  padding:4px;
+}
+.hamburger span{
+  display:block;
+  width:26px;
+  height:2px;
+  background:var(--yellow);
+  transition:var(--transition);
+}
+
+@media(max-width:768px){
+  .hamburger{display:flex}
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:280px;
+    height:100vh;
+    flex-direction:column;
+    background:var(--bg-card);
+    padding:80px 32px 32px;
+    gap:24px;
+    transition:var(--transition);
+    border-left:1px solid var(--border);
+  }
+  .nav-links.open{right:0}
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:85vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:80px 24px 60px;
+  position:relative;
+  background:radial-gradient(ellipse at 50% 0%,rgba(245,197,66,0.08) 0%,transparent 60%),var(--bg);
+}
+.hero-content{
+  position:relative;
+  z-index:1;
+  max-width:720px;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(245,197,66,0.1);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:8px 20px;
+  font-size:0.85rem;
+  font-weight:600;
+  color:var(--yellow);
+  margin-bottom:24px;
+}
+.hero-badge svg{width:16px;height:16px;fill:var(--yellow)}
+.hero h1{
+  font-size:clamp(2.5rem,6vw,4.5rem);
+  font-weight:900;
+  line-height:1.05;
+  color:var(--text-heading);
+  margin-bottom:8px;
+  letter-spacing:-0.03em;
+}
+.hero h1 .highlight{
+  color:var(--yellow);
+  position:relative;
+}
+.hero-tagline{
+  font-size:clamp(1.1rem,2.5vw,1.4rem);
+  color:var(--text-muted);
+  margin-bottom:40px;
+  font-weight:400;
+}
+.hero-buttons{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:14px 32px;
+  border-radius:50px;
+  font-weight:700;
+  font-size:1rem;
+  border:none;
+  cursor:pointer;
+  transition:var(--transition);
+  font-family:inherit;
+}
+.btn-primary{
+  background:var(--yellow);
+  color:var(--bg);
+}
+.btn-primary:hover{
+  background:var(--yellow-light);
+  transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(245,197,66,0.35);
+}
+.btn-outline{
+  background:transparent;
+  color:var(--text);
+  border:2px solid var(--border);
+}
+.btn-outline:hover{
+  border-color:var(--yellow);
+  color:var(--yellow);
+}
+
+/* Floating bees decoration */
+.hero-deco{
+  position:absolute;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index:0;
+}
+.bee-dot{
+  position:absolute;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--yellow);
+  opacity:0.15;
+  animation:float 6s ease-in-out infinite;
+}
+.bee-dot:nth-child(1){top:20%;left:10%;animation-delay:0s}
+.bee-dot:nth-child(2){top:60%;left:85%;animation-delay:1s;width:8px;height:8px}
+.bee-dot:nth-child(3){top:80%;left:20%;animation-delay:2s;width:16px;height:16px;opacity:0.08}
+.bee-dot:nth-child(4){top:30%;left:75%;animation-delay:3s;width:6px;height:6px}
+.bee-dot:nth-child(5){top:45%;left:50%;animation-delay:4s;width:10px;height:10px}
+@keyframes float{
+  0%,100%{transform:translateY(0) translateX(0)}
+  25%{transform:translateY(-15px) translateX(5px)}
+  50%{transform:translateY(-5px) translateX(-10px)}
+  75%{transform:translateY(-20px) translateX(8px)}
+}
+
+/* ===== SECTION COMMON ===== */
+section{padding:60px 24px}
+.section-inner{max-width:var(--max-width);margin:0 auto}
+.section-label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--yellow);
+  font-size:0.85rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  margin-bottom:12px;
+}
+.section-label::before{
+  content:'';
+  width:24px;
+  height:2px;
+  background:var(--yellow);
+}
+.section-title{
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:800;
+  color:var(--text-heading);
+  margin-bottom:16px;
+  line-height:1.15;
+}
+.section-subtitle{
+  font-size:1.1rem;
+  color:var(--text-muted);
+  max-width:600px;
+  margin-bottom:48px;
+}
+
+/* ===== CATEGORIES ===== */
+.categories{
+  background:radial-gradient(ellipse at 50% 100%,rgba(245,197,66,0.04) 0%,transparent 60%),var(--bg);
+}
+.categories-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:20px;
+}
+.category-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:32px 24px;
+  text-align:center;
+  transition:var(--transition);
+  position:relative;
+  overflow:hidden;
+}
+.category-card:hover{
+  border-color:var(--yellow);
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(245,197,66,0.1);
+  background:var(--bg-card-hover);
+}
+.category-card::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:60%;
+  height:3px;
+  background:linear-gradient(90deg,transparent,var(--yellow),transparent);
+  opacity:0;
+  transition:var(--transition);
+}
+.category-card:hover::before{opacity:1}
+.category-icon{
+  width:56px;
+  height:56px;
+  margin:0 auto 16px;
+  background:rgba(245,197,66,0.1);
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:var(--transition);
+}
+.category-card:hover .category-icon{
+  background:rgba(245,197,66,0.2);
+  transform:scale(1.05);
+}
+.category-icon svg{
+  width:28px;
+  height:28px;
+  fill:var(--yellow);
+}
+.category-card h3{
+  font-size:1.05rem;
+  font-weight:700;
+  color:var(--text-heading);
+  margin-bottom:6px;
+}
+.category-card p{
+  font-size:0.85rem;
+  color:var(--text-muted);
+}
+
+/* ===== ABOUT ===== */
+.about{
+  background:var(--bg-card);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+}
+.about-visual{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.bee-logo-large{
+  width:220px;
+  height:220px;
+  position:relative;
+}
+.bee-logo-large svg{
+  width:100%;
+  height:100%;
+  fill:var(--yellow);
+  filter:drop-shadow(0 0 40px rgba(245,197,66,0.3));
+}
+.bee-ring{
+  position:absolute;
+  inset:-20px;
+  border:2px solid var(--border);
+  border-radius:50%;
+  animation:spin 20s linear infinite;
+}
+.bee-ring::before{
+  content:'';
+  position:absolute;
+  top:-4px;
+  left:50%;
+  width:8px;
+  height:8px;
+  background:var(--yellow);
+  border-radius:50%;
+  transform:translateX(-50%);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about-text h2{
+  font-size:clamp(1.8rem,3.5vw,2.5rem);
+  font-weight:800;
+  color:var(--text-heading);
+  margin-bottom:20px;
+  line-height:1.2;
+}
+.about-text p{
+  color:var(--text-muted);
+  margin-bottom:16px;
+  font-size:1.05rem;
+}
+.about-stats{
+  display:flex;
+  gap:32px;
+  margin-top:32px;
+  flex-wrap:wrap;
+}
+.stat{text-align:center}
+.stat-num{
+  display:block;
+  font-size:2rem;
+  font-weight:900;
+  color:var(--yellow);
+}
+.stat-label{
+  font-size:0.85rem;
+  color:var(--text-muted);
+}
+
+/* ===== HOURS & CONTACT ===== */
+.info-section{
+  background:radial-gradient(ellipse at 80% 50%,rgba(245,197,66,0.04) 0%,transparent 60%),var(--bg);
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+}
+.info-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:36px;
+}
+.info-card h3{
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--text-heading);
+  margin-bottom:24px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.info-card h3 svg{
+  width:24px;
+  height:24px;
+  fill:var(--yellow);
+}
+.hours-table{
+  width:100%;
+}
+.hours-row{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid rgba(245,197,66,0.08);
+}
+.hours-row:last-child{border-bottom:none}
+.hours-day{
+  font-weight:600;
+  color:var(--text-heading);
+}
+.hours-time{
+  color:var(--yellow);
+  font-weight:500;
+}
+.hours-row.today{
+  background:rgba(245,197,66,0.06);
+  margin:0 -12px;
+  padding:12px;
+  border-radius:8px;
+  border-bottom:none;
+}
+.hours-row.today .hours-day,.hours-row.today .hours-time{
+  color:var(--yellow);
+}
+.contact-list{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.contact-item{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+}
+.contact-icon{
+  width:44px;
+  height:44px;
+  min-width:44px;
+  background:rgba(245,197,66,0.1);
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.contact-icon svg{
+  width:20px;
+  height:20px;
+  fill:var(--yellow);
+}
+.contact-item a:hover{color:var(--yellow)}
+.contact-item p{
+  color:var(--text-muted);
+  font-size:0.9rem;
+  margin-top:2px;
+}
+.contact-item strong{
+  color:var(--text-heading);
+  font-weight:600;
+}
+
+/* ===== SOCIAL / CTA ===== */
+.social-section{
+  background:var(--bg-card);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  text-align:center;
+}
+.social-cards{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:36px;
+}
+.social-card{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px 28px;
+  transition:var(--transition);
+  min-width:260px;
+  flex:1;
+  max-width:380px;
+}
+.social-card:hover{
+  border-color:var(--yellow);
+  transform:translateY(-2px);
+  box-shadow:var(--shadow);
+}
+.social-card svg{
+  width:32px;
+  height:32px;
+  fill:var(--yellow);
+  flex-shrink:0;
+}
+.social-card .social-info{
+  text-align:left;
+}
+.social-card .social-info span{
+  display:block;
+  font-weight:700;
+  color:var(--text-heading);
+  font-size:0.95rem;
+}
+.social-card .social-info small{
+  color:var(--text-muted);
+  font-size:0.82rem;
+}
+
+/* ===== MAP ===== */
+.map-section{text-align:center}
+.map-link{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:var(--bg-card);
+  border:2px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:20px 36px;
+  font-size:1.05rem;
+  font-weight:600;
+  color:var(--text-heading);
+  transition:var(--transition);
+}
+.map-link:hover{
+  border-color:var(--yellow);
+  color:var(--yellow);
+  transform:translateY(-2px);
+}
+.map-link svg{
+  width:24px;
+  height:24px;
+  fill:currentColor;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  padding:24px 24px;
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.footer-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+}
+.footer-logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  color:var(--yellow);
+}
+.footer-logo svg{width:24px;height:24px;fill:var(--yellow)}
+.footer p{color:var(--text-muted);font-size:0.85rem}
+.footer-links{
+  display:flex;
+  gap:20px;
+}
+.footer-links a{
+  color:var(--text-muted);
+  font-size:0.85rem;
+  transition:var(--transition);
+}
+.footer-links a:hover{color:var(--yellow)}
+
+/* ===== LANGUAGE-SPECIFIC ===== */
+[data-lang-es]{display:none}
+body.lang-es [data-lang-en]{display:none!important}
+body.lang-es [data-lang-es]{display:inline-flex!important}
+body.lang-es .span-only{display:inline-flex!important}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr;text-align:center}
+  .about-visual{order:-1}
+  .bee-logo-large{width:160px;height:160px}
+  .info-grid{grid-template-columns:1fr}
+  .about-stats{justify-content:center}
+}
+@media(max-width:480px){
+  section{padding:40px 16px}
+  .hero{padding:80px 16px 40px}
+  .categories-grid{grid-template-columns:1fr 1fr}
+  .social-cards{flex-direction:column;align-items:center}
+  .social-card{max-width:100%;width:100%}
+  .hero-buttons{flex-direction:column;align-items:center}
+  .btn{width:100%;justify-content:center}
+  .lang-toggle{top:70px;right:12px}
+  .nav-links{width:100%;right:-100%}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="Variety Bee Shop home">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      <span>Variety Bee Shop</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#categories" data-lang-en>Products</a>
+      <a href="#categories" data-lang-es>Productos</a>
+      <a href="#about" data-lang-en>About</a>
+      <a href="#about" data-lang-es>Acerca de</a>
+      <a href="#hours" data-lang-en>Hours</a>
+      <a href="#hours" data-lang-es>Horario</a>
+      <a href="#contact" data-lang-en>Contact</a>
+      <a href="#contact" data-lang-es>Contacto</a>
+      <a href="tel:7022897147" class="nav-cta" data-lang-en>Call Now</a>
+      <a href="tel:7022897147" class="nav-cta" data-lang-es>Llamar</a>
+    </div>
+    <div class="lang-toggle-inline" role="group" aria-label="Language switcher">
+      <button class="lang-btn-inline" id="btn-en-inline" onclick="setLang('en')" aria-pressed="true">🇺🇸 EN</button>
+      <button class="lang-btn-inline" id="btn-es-inline" onclick="setLang('es')" aria-pressed="false">🇪🇸 ES</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ======================== HERO ======================== -->
+<section class="hero honeycomb-bg" id="hero">
+  <div class="hero-deco">
+    <div class="bee-dot"></div>
+    <div class="bee-dot"></div>
+    <div class="bee-dot"></div>
+    <div class="bee-dot"></div>
+    <div class="bee-dot"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span data-lang-en>Las Vegas, NV</span>
+      <span data-lang-es>Las Vegas, NV</span>
+    </div>
+    <h1 data-lang-en>
+      <span class="highlight">Variety</span> Bee Shop
+    </h1>
+    <h1 data-lang-es style="display:none">
+      Tienda <span class="highlight">Variety Bee</span>
+    </h1>
+    <p class="hero-tagline" data-lang-en>Everything for your home. In one place.</p>
+    <p class="hero-tagline" data-lang-es style="display:none">
+      Todo para tu hogar. En un solo lugar.
+    </p>
+    <div class="hero-buttons">
+      <a href="#categories" class="btn btn-primary" data-lang-en>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Explore Products
+      </a>
+      <a href="#categories" class="btn btn-primary" data-lang-es style="display:none"
+        ><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Ver Productos
+      </a>
+      <a href="#contact" class="btn btn-outline" data-lang-en>Contact Us</a>
+      <a href="#contact" class="btn btn-outline" data-lang-es style="display:none">Contáctanos</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== CATEGORIES ======================== -->
+<section class="categories honeycomb-bg" id="categories">
+  <div class="section-inner">
+    <div class="section-label" data-lang-en>Our Products</div>
+    <div class="section-label" data-lang-es style="display:none">Nuestros Productos</div>
+    <h2 class="section-title" data-lang-en>What We Sell</h2>
+    <h2 class="section-title" data-lang-es style="display:none">Lo Que Vendemos</h2>
+    <p class="section-subtitle" data-lang-en>Browse our wide selection of gadgets, home essentials, and fun finds — all at great prices.</p>
+    <p class="section-subtitle" data-lang-es style="display:none">Explora nuestra amplia selección de gadgets, artículos para el hogar y cosas divertidas — todo a excelentes precios.</p>
+    <div class="categories-grid">
+      <!-- 1. Electronics -->
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2zm2 4a1 1 0 100 2h12a1 1 0 100-2H6zm3 4a1 1 0 100 2h6a1 1 0 100-2H9z"/></svg>
+        </div>
+        <h3 data-lang-en>Electronics</h3>
+        <h3 data-lang-es style="display:none">Electrónica</h3>
+        <p data-lang-en>Smart gadgets & devices</p>
+        <p data-lang-es style="display:none">Gadgets y dispositivos inteligentes</p>
+      </div>
+      <!-- 2. Speakers -->
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 00-3 3v4a3 3 0 006 0V5a3 3 0 00-3-3zM6 10a6 6 0 0012 0H6zm3 10a3 3 0 006 0h-6z"/></svg>
+        </div>
+        <h3 data-lang-en>Speakers</h3>
+        <h3 data-lang-es style="display:none">Parlantes</h3>
+        <p data-lang-en>Bluetooth & portable audio</p>
+        <p data-lang-es style="display:none">Audio portátil y Bluetooth</p>
+      </div>
+      <!-- 3. Power Banks -->
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 2H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V4a2 2 0 00-2-2zM7 20V4h10v16H7z"/><path d="M10 9h4v2h-4zM10 13h4v2h-4z"/></svg>
+        </div>
+        <h3 data-lang-en>Power Banks</h3>
+        <h3 data-lang-es style="display:none">Baterías Portátiles</h3>
+        <p data-lang-en>Charge on the go</p>
+        <p data-lang-es style="display:none">Carga en movimiento</p>
+      </div>
+      <!-- 4. Cameras -->
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2l4-2 2-2h6l2 2 4 2v11zM12 17a4 4 0 100-8 4 4 0 000 8z"/></svg>
+        </div>
+        <h3 data-lang-en>Cameras</h3>
+        <h3 data-lang-es style="display:none">Cámaras</h3>
+        <p data-lang-en>Security & action cameras</p>
+        <p data-lang-es style="display:none">Cámaras de seguridad y acción</p>
+      </div>
+      <!-- 5. Kitchen & More -->
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93V18H8l-3-3v-4l3-3h3v3.93A6 6 0 005 12a7 7 0 0114 0 6 6 0 00-3 3.93V19h3l-1 1.93z"/></svg>
+        </div>
+        <h3 data-lang-en>Kitchen & More</h3>
+        <h3 data-lang-es style="display:none">Cocina y Más</h3>
+        <p data-lang-en>Kitchen gadgets & home tools</p>
+        <p data-lang-es style="display:none">Gadgets para cocina y herramientas</p>
+      </div>
+      <!-- 6. Toys & Novelties -->
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 00-4 4v2H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V10a2 2 0 00-2-2h-2V6a4 4 0 00-4-4zm-2 10a2 2 0 114 0 2 2 0 01-4 0zm4 4a2 2 0 114 0 2 2 0 01-4 0z"/></svg>
+        </div>
+        <h3 data-lang-en>Toys & Novelties</h3>
+        <h3 data-lang-es style="display:none">Juguetes y Novedades</h3>
+        <p data-lang-en>Fun finds for everyone</p>
+        <p data-lang-es style="display:none">Cosas divertidas para todos</p>
+      </div>
+      <!-- 7. Solar Products -->
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a1 1 0 011 1v2a1 1 0 01-2 0V3a1 1 0 011-1zm0 16a1 1 0 011 1v2a1 1 0 01-2 0v-2a1 1 0 011-1zM4.22 5.64l1.42 1.42a1 1 0 01-1.42-1.42L4.22 5.64zM18.36 18.36l-1.42-1.42a1 1 0 011.42-1.42l1.42 1.42a1 1 0 01-1.42 1.42zM2 11a1 1 0 011-1h2a1 1 0 010 2H3a1 1 0 01-1-1zm18 0a1 1 0 01-1-1h-2a1 1 0 010-2h2a1 1 0 011 1zM5.64 19.78l-1.42-1.42a1 1 0 011.42-1.42l1.42 1.42a1 1 0 01-1.42 1.42zM18.36 5.64a1 1 0 01-1.42-1.42l1.42-1.42a1 1 0 011.42 1.42l-1.42 1.42zM12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </div>
+        <h3 data-lang-en>Solar Products</h3>
+        <h3 data-lang-es style="display:none">Productos Solares</h3>
+        <p data-lang-en>Green energy solutions</p>
+        <p data-lang-es style="display:none">Soluciones de energía verde</p>
+      </div>
+      <!-- 8. Beauty & Gifts -->
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <h3 data-lang-en>Beauty & Gifts</h3>
+        <h3 data-lang-es style="display:none">Belleza y Regalos</h3>
+        <p data-lang-en>Perfect gift ideas</p>
+        <p data-lang-es style="display:none">Ideas de regalo perfectas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== ABOUT ======================== -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="bee-logo-large">
+          <div class="bee-ring"></div>
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Hexagonal honeycomb pattern -->
+            <polygon points="50,5 90,27.5 90,72.5 50,95 10,72.5 10,27.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <polygon points="50,20 75,35 75,65 50,80 25,65 25,35" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+            <!-- Bee silhouette in center -->
+            <ellipse cx="50" cy="52" rx="18" ry="12" fill="currentColor"/>
+            <ellipse cx="42" cy="50" rx="6" ry="4" fill="currentColor" opacity="0.7"/>
+            <ellipse cx="58" cy="50" rx="6" ry="4" fill="currentColor" opacity="0.7"/>
+            <!-- Stripes -->
+            <line x1="38" y1="44" x2="38" y2="60" stroke="#0e0e10" stroke-width="3" opacity="0.5"/>
+            <line x1="48" y1="44" x2="48" y2="60" stroke="#0e0e10" stroke-width="3" opacity="0.5"/>
+            <line x1="58" y1="44" x2="58" y2="60" stroke="#0e0e10" stroke-width="3" opacity="0.5"/>
+            <line x1="68" y1="44" x2="68" y2="60" stroke="#0e0e10" stroke-width="3" opacity="0.5"/>
+            <!-- Wings -->
+            <ellipse cx="40" cy="38" rx="14" ry="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4" transform="rotate(-20,40,38)"/>
+            <ellipse cx="60" cy="38" rx="14" ry="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4" transform="rotate(20,60,38)"/>
+            <!-- Antennae -->
+            <path d="M45 42 Q40 32 38 28" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M55 42 Q60 32 62 28" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label" data-lang-en>About Us</div>
+        <div class="section-label" data-lang-es style="display:none">Sobre Nosotros</div>
+        <h2 data-lang-en>Your Neighborhood Variety Store with Something for Everyone</h2>
+        <h2 data-lang-es style="display:none">Tu Tienda de Variedades con Algo para Todos</h2>
+        <p data-lang-en>Located in the heart of Las Vegas on E Bonanza Road, Variety Bee Shop is your go-to destination for innovative gadgets, home essentials, and fun novelty finds. We curate products that combine quality, functionality, and great value — so you get everything you need under one roof.</p>
+        <p data-lang-es style="display:none">Ubicados en el corazón de Las Vegas en E Bonanza Road, Variety Bee Shop es tu destino para gadgets innovadores, artículos para el hogar y cosas divertidas. Seleccionamos productos que combinan calidad, funcionalidad y gran valor — para que obtengas todo lo que necesitas bajo un mismo techo.</p>
+        <p data-lang-en>We're passionate about bringing the latest and coolest products to our community. Whether you need a smart home gadget, a gift for a loved one, or just something fun to discover — we've got you covered.</p>
+        <p data-lang-es style="display:none">Nos apasiona traer los productos más innovadores y divertidos a nuestra comunidad. Ya necesites un gadget inteligente, un regalo, o simplemente algo divertido por descubrir — te tenemos cubierto.</p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">8+</span>
+            <span class="stat-label" data-lang-en>Product Categories</span>
+            <span class="stat-label" data-lang-es style="display:none">Categorías de Productos</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">100s</span>
+            <span class="stat-label" data-lang-en>Products Available</span>
+            <span class="stat-label" data-lang-es style="display:none">Productos Disponibles</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">LV</span>
+            <span class="stat-label" data-lang-en>Proudly Local</span>
+            <span class="stat-label" data-lang-es style="display:none">Orgullosamente Local</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== HOURS & CONTACT ======================== -->
+<section class="info-section" id="hours">
+  <div class="section-inner">
+    <div class="info-grid">
+      <!-- Hours -->
+      <div class="info-card">
+        <h3>
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+          <span data-lang-en>Store Hours</span>
+          <span data-lang-es style="display:none">Horario de la Tienda</span>
+        </h3>
+        <div class="hours-table" id="hoursTable">
+          <div class="hours-row" data-day="1">
+            <span class="hours-day" data-lang-en>Monday</span><span class="hours-day" data-lang-es style="display:none">Lunes</span>
+            <span class="hours-time">10:00 AM – 7:00 PM</span>
+          </div>
+          <div class="hours-row" data-day="2">
+            <span class="hours-day" data-lang-en>Tuesday</span><span class="hours-day" data-lang-es style="display:none">Martes</span>
+            <span class="hours-time">10:00 AM – 7:00 PM</span>
+          </div>
+          <div class="hours-row" data-day="3">
+            <span class="hours-day" data-lang-en>Wednesday</span><span class="hours-day" data-lang-es style="display:none">Miércoles</span>
+            <span class="hours-time">10:00 AM – 7:00 PM</span>
+          </div>
+          <div class="hours-row" data-day="4">
+            <span class="hours-day" data-lang-en>Thursday</span><span class="hours-day" data-lang-es style="display:none">Jueves</span>
+            <span class="hours-time">10:00 AM – 7:00 PM</span>
+          </div>
+          <div class="hours-row" data-day="5">
+            <span class="hours-day" data-lang-en>Friday</span><span class="hours-day" data-lang-es style="display:none">Viernes</span>
+            <span class="hours-time">10:00 AM – 7:00 PM</span>
+          </div>
+          <div class="hours-row" data-day="6">
+            <span class="hours-day" data-lang-en>Saturday</span><span class="hours-day" data-lang-es style="display:none">Sábado</span>
+            <span class="hours-time">10:00 AM – 7:00 PM</span>
+          </div>
+          <div class="hours-row" data-day="0">
+            <span class="hours-day" data-lang-en>Sunday</span><span class="hours-day" data-lang-es style="display:none">Domingo</span>
+            <span class="hours-time">10:00 AM – 5:00 PM</span>
+          </div>
+        </div>
+      </div>
+      <!-- Contact -->
+      <div class="info-card" id="contact">
+        <h3>
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span data-lang-en>Contact Us</span>
+          <span data-lang-es style="display:none">Contáctanos</span>
+        </h3>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.2 2.2z"/></svg>
+            </div>
+            <div>
+              <a href="tel:7022897147"><strong data-lang-en>Phone</strong><strong data-lang-es style="display:none">Teléfono</strong></a>
+              <p>(702) 289-7147</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+            </div>
+            <div>
+              <strong data-lang-en>Address</strong><strong data-lang-es style="display:none">Dirección</strong>
+              <p>4550 E Bonanza Rd Suite D<br>Las Vegas, NV 89110</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 015.08 16zm2.95-8H5.08a7.987 7.987 0 014.33-3.56A15.65 15.65 0 008.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+            </div>
+            <div>
+              <strong>Facebook</strong>
+              <p>
+                <a href="https://www.facebook.com/915516428318081/" target="_blank" rel="noopener noreferrer">facebook.com/915516428318081</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SOCIAL & MAP ======================== -->
+<section class="social-section" id="social">
+  <div class="section-inner">
+    <div class="section-label" data-lang-en>Follow Us</div>
+    <div class="section-label" data-lang-es style="display:none">Síguenos</div>
+    <h2 class="section-title" data-lang-en>Stay Connected</h2>
+    <h2 class="section-title" data-lang-es style="display:none">Mantente Conectado</h2>
+    <p class="section-subtitle" data-lang-en style="margin-left:auto;margin-right:auto">Follow us on social media for new arrivals, deals, and product highlights.</p>
+    <p class="section-subtitle" data-lang-es style="display:none;margin-left:auto;margin-right:auto">Síguenos en redes sociales para novedades, ofertas y productos destacados.</p>
+    <div class="social-cards">
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/915516428318081/" target="_blank" rel="noopener noreferrer" class="social-card">
+        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        <div class="social-info">
+          <span>Facebook</span>
+          <small data-lang-en>Like our page for updates</small>
+          <small data-lang-es style="display:none">Dale "Me gusta" para actualizaciones</small>
+        </div>
+      </a>
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@avejitavegas" target="_blank" rel="noopener noreferrer" class="social-card">
+        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V13a8.28 8.28 0 005.58 2.15V11.7a4.83 4.83 0 01-3.77-1.78V6.69h3.77z"/></svg>
+        <div class="social-info">
+          <span>@avejitavegas</span>
+          <small data-lang-en>Follow us on TikTok</small>
+          <small data-lang-es style="display:none">Síguenos en TikTok</small>
+        </div>
+      </a>
+      <!-- TikTok Shop -->
+      <a href="https://shop.tiktok.com/us/store/variety-bee-shop/7494106817485112944" target="_blank" rel="noopener noreferrer" class="social-card">
+        <svg viewBox="0 0 24 24"><path d="M19 7h-3V6a4 4 0 00-8 0v1H5a1 1 0 00-1 1v11a1 1 0 001 1h14a1 1 0 001-1V8a1 1 0 00-1-1zm-10 0a2 2 0 114 0h-4V7zm7 11H5V8h4v1a1 1 0 001 1h4a1 1 0 001-1V8h4v10z"/></svg>
+        <div class="social-info">
+          <span>TikTok Shop</span>
+          <small data-lang-en>Shop our collection online</small>
+          <small data-lang-es style="display:none">Compra nuestra colección en línea</small>
+        </div>
+      </a>
+    </div>
+    <div style="margin-top:48px">
+      <a href="https://www.google.com/maps/search/?query=4550+E+Bonanza+Rd+Suite+D+Las+Vegas+NV+89110" target="_blank" rel="noopener noreferrer" class="map-link">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+        <span data-lang-en>Get Directions on Google Maps</span>
+        <span data-lang-es style="display:none">Obtener Indicaciones en Google Maps</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FOOTER ======================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      Variety Bee Shop
+    </div>
+    <p data-lang-en>&copy; <span id="year"></span> Variety Bee Shop. All rights reserved.</p>
+    <p data-lang-es style="display:none">&copy; <span id="year-es"></span> Variety Bee Shop. Todos los derechos reservados.</p>
+    <div class="footer-links">
+      <a href="https://www.facebook.com/915516428318081/" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://www.tiktok.com/@avejitavegas" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://shop.tiktok.com/us/store/variety-bee-shop/7494106817485112944" target="_blank" rel="noopener noreferrer">TikTok Shop</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================== JAVASCRIPT ======================== -->
+<script>
+(function(){
+  // Year
+  var y = new Date().getFullYear();
+  document.getElementById('year').textContent = y;
+  var y2 = document.getElementById('year-es');
+  if(y2) y2.textContent = y;
+
+  // Language toggle
+  window.setLang = function(lang){
+    if(lang==='es'){
+      document.body.classList.add('lang-es');
+      document.getElementById('btn-es').classList.add('active');
+      document.getElementById('btn-en').classList.remove('active');
+      document.getElementById('btn-es-inline').classList.add('active');
+      document.getElementById('btn-en-inline').classList.remove('active');
+      document.getElementById('btn-es-inline').setAttribute('aria-pressed','true');
+      document.getElementById('btn-en-inline').setAttribute('aria-pressed','false');
+      document.documentElement.lang='es';
+    } else {
+      document.body.classList.remove('lang-es');
+      document.getElementById('btn-en').classList.add('active');
+      document.getElementById('btn-es').classList.remove('active');
+      document.getElementById('btn-en-inline').classList.add('active');
+      document.getElementById('btn-es-inline').classList.remove('active');
+      document.getElementById('btn-en-inline').setAttribute('aria-pressed','true');
+      document.getElementById('btn-es-inline').setAttribute('aria-pressed','false');
+      document.documentElement.lang='en';
+    }
+    localStorage.setItem('vbs-lang', lang);
+  };
+
+  // Restore saved language
+  (function(){
+    var s = localStorage.getItem('vbs-lang');
+    if(s==='es') window.setLang('es');
+  })();
+
+  // Highlight today's hours
+  (function(){
+    var d = new Date().getDay();
+    var rows = document.querySelectorAll('.hours-row');
+    rows.forEach(function(r){
+      if(parseInt(r.getAttribute('data-day'))===d){
+        r.classList.add('today');
+        var daySpan = r.querySelector('.hours-day');
+        if(daySpan){
+          var label = d===0?'Sunday':d===1?'Monday':d===2?'Tuesday':d===3?'Wednesday':d===4?'Thursday':d===5?'Friday':'Saturday';
+          daySpan.textContent = label;
+        }
+      }
+    });
+  })();
+
+  // Smooth nav close on mobile
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
